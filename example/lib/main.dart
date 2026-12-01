@@ -1,8 +1,4 @@
-/*
- * Copyright (c) 2026 Alex Laird
- *
- * SPDX-License-Identifier: MIT
- */
+// SPDX-License-Identifier: MIT
 
 import 'package:double_feature/double_feature.dart';
 import 'package:flutter/material.dart';
