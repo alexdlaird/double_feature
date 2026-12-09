@@ -36,7 +36,7 @@ class VersionLabel extends StatefulWidget {
   /// Shown as "App by [author]".
   final String? author;
 
-  /// Linked as [githubLabel].
+  /// Linked as [githubLabel], a [TextButton] styled by the app's [TextButtonTheme].
   final Uri? githubUrl;
 
   /// The text of the [githubUrl] link.
@@ -48,7 +48,7 @@ class VersionLabel extends StatefulWidget {
   /// Whether a divider shows above the version.
   final bool divider;
 
-  /// The space between each element, and around them.
+  /// The space between each line of text, and around them. The [githubUrl] link keeps its button's own padding.
   final double spacing;
 
   static const double defaultSpacing = 20;
@@ -124,7 +124,7 @@ class _VersionLabelState extends State<VersionLabel> with SingleTickerProviderSt
           if (widget.divider) _buildDivider(),
           _buildVersionRow(rowPadding),
           if (widget.author case final author?) _buildRow(Text('App by $author', style: widget.style), rowPadding),
-          if (widget.githubUrl case final githubUrl?) _buildGithubRow(githubUrl, rowPadding),
+          if (widget.githubUrl case final githubUrl?) _buildGithubRow(githubUrl),
         ],
       ),
     );
@@ -163,15 +163,10 @@ class _VersionLabelState extends State<VersionLabel> with SingleTickerProviderSt
     );
   }
 
-  Widget _buildGithubRow(Uri githubUrl, double rowPadding) {
+  Widget _buildGithubRow(Uri githubUrl) {
     return Semantics(
       link: true,
       child: TextButton(
-        style: TextButton.styleFrom(
-          padding: EdgeInsets.symmetric(horizontal: widget.spacing / 2, vertical: rowPadding),
-          minimumSize: const Size(kMinInteractiveDimension, 0),
-          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        ),
         onPressed: () => _open(githubUrl),
         child: Text(widget.githubLabel, style: widget.style),
       ),

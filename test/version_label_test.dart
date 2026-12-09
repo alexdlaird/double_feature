@@ -308,11 +308,39 @@ void main() {
     expect(launcher.opened, [
       (_githubUrl.toString(), PreferredLaunchMode.platformDefault),
     ], reason: "the platform's usual way for a web link");
-    expect(
-      gapBetween(tester, _version, _sourceLink),
-      moreOrLessEquals(VersionLabel.defaultSpacing, epsilon: 0.5),
-      reason: 'spaced like the credit row',
+  });
+
+  testWidgets('test_the_link_is_sized_by_the_app_text_button_theme', (tester) async {
+    // GIVEN
+    final theme = ThemeData(
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          minimumSize: const Size(0, 56),
+          padding: const EdgeInsets.symmetric(horizontal: 30),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        ),
+      ),
     );
+
+    // WHEN
+    await pumpLabel(tester, theme: theme, githubUrl: _githubUrl);
+
+    // THEN
+    final button = tester.getSize(find.byType(TextButton));
+    expect(button.height, 56, reason: "the theme's minimum height");
+    expect(button.width, tester.getSize(find.text(_sourceLink)).width + 60, reason: "the theme's padding");
+  });
+
+  testWidgets('test_the_link_matches_material_text_buttons_by_default', (tester) async {
+    // WHEN
+    await pumpLabel(
+      tester,
+      theme: ThemeData(materialTapTargetSize: MaterialTapTargetSize.shrinkWrap),
+      githubUrl: _githubUrl,
+    );
+
+    // THEN
+    expect(tester.getSize(find.byType(TextButton)).height, 40);
   });
 
   testWidgets('test_tapping_the_version_row_above_the_text_counts', (tester) async {
